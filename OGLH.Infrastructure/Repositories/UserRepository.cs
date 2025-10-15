@@ -1,0 +1,29 @@
+using Microsoft.EntityFrameworkCore;
+using OGLH.Application.Interfaces;
+using OGLH.Domain.Entities;
+using OGLH.Infrastructure.Data;
+using System.Threading.Tasks;
+
+namespace OGLH.Infrastructure.Repositories
+{
+    public class UserRepository : IUserRepository
+    {
+        private readonly ApplicationDbContext _db;
+        public UserRepository(ApplicationDbContext db) => _db = db;
+
+        public async Task AddAsync(User user)
+        {
+            await _db.Users.AddAsync(user);
+        }
+
+        public async Task<User?> GetByEmailAsync(string email)
+        {
+            return await _db.Users.FirstOrDefaultAsync(u => u.Email == email);
+        }
+
+        public async Task SaveChangesAsync()
+        {
+            await _db.SaveChangesAsync();
+        }
+    }
+}
